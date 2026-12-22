@@ -69,9 +69,9 @@ setnames(simulated_portfolios, c('Return', 'Volatility', 'Sharpe Ratio', 'Simula
 # Find the portfolio with the highest Sharpe ratio
 optimal_idx <- which.max(simulated_portfolios$`Sharpe Ratio`)
 optimal_portfolio <- simulated_portfolios[optimal_idx]
-optimal_weights <- weights_record[, optimal_idx]
+optimal_weights <- setNames(weights_record[, optimal_idx], ASSETS)
+print(round(optimal_weights, 3))
 
-# Visualization
 # Visualization
 ggplot(simulated_portfolios, aes(x = Volatility, y = Return, color = `Sharpe Ratio`)) +
   geom_point(alpha = 0.5) +

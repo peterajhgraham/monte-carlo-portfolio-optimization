@@ -16,5 +16,6 @@ get_stock_data <- function(ticker, start_date, end_date) {
 
 # Function to clean and prepare data for analysis
 prepare_data_for_analysis <- function(data) {
-  data[, .(Date, Adjusted = Ad)]
+  adjusted <- grep("Adjusted$", names(data), value = TRUE)
+  data[, .(Date, Adjusted = get(adjusted))]
 }
